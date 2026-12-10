@@ -52,7 +52,7 @@ jobs:
         run: |
           bun run src/index.ts \
             --format md --out reports/prose --report reports/lint.json \
-            --model gpt-5 --file-concurrency 2 --rule-concurrency 4 \
+            --model gpt-6.2-sol --file-concurrency 2 --rule-concurrency 4 \
             "$COURSE_DIR"/stage_descriptions/*.md
       - name: Require complete review and passing error rules
         working-directory: tools/llm-linter
