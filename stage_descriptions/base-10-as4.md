@@ -58,12 +58,12 @@ One extra byte reveals an oversized response. For every origin response,
 including error statuses, read no more than `max_bytes + 1` body bytes before
 sending anything to the client.
 
-| Condition                | Client result                                            |
-| ------------------------ | -------------------------------------------------------- |
-| Body exceeds `max_bytes` | HTTP `502`, `error.rule: "response_too_large"`           |
-| A deny pattern matches   | HTTP `403`, `error.rule: "response_leak"`                |
-| Neither condition        | Original status, exact body bytes, and preserved headers |
-| Incomplete response      | HTTP `502`, `error.rule: "origin_unavailable"`           |
+| Condition                 | Client result                                            |
+| ------------------------- | -------------------------------------------------------- |
+| Body exceeds `max_bytes`  | HTTP `502`, `error.rule: "response_too_large"`           |
+| A deny pattern matches    | HTTP `403`, `error.rule: "response_leak"`                |
+| Response is incomplete    | HTTP `502`, `error.rule: "origin_unavailable"`           |
+| None of the above applies | Original status, exact body bytes, and preserved headers |
 
 Size takes precedence over pattern inspection. Search the body decoded as UTF-8,
 replacing invalid byte sequences for inspection only. When the body is valid
