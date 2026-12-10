@@ -11,8 +11,11 @@ concurrency:
 
 jobs:
   test_course_definition:
-    uses: codecrafters-io/course-sdk/.github/workflows/test-course-definition.yml@0cfc1aa8b61489e812b8d860e504f4e221df790d
+    uses: codecrafters-io/course-sdk/.github/workflows/test-course-definition.yml@fde7860e1f2e1b1933ec6b61b84e1d4e199607f9
     with:
+      # The pinned SDK still downloads testers via the release asset API; keep it
+      # until that fix lands on SDK main. Only the called workflow needs the
+      # current model.
       sdkRef: 0cfc1aa8b61489e812b8d860e504f4e221df790d
     permissions:
       contents: read
