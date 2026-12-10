@@ -1,14 +1,11 @@
-In this stage, you'll block matching attack rules or report their matches in log
-mode.
+In this stage, you'll implement attack-rule matching that blocks a matching
+request or reports its match in log mode.
 
 ### Why block before forwarding?
 
 Unescaped user input in HTML can run code in another user's browser: a
-Cross-Site Scripting (XSS) attack. Your firewall currently forwards every request
-to the application. Blocking recognizable patterns can catch some attempts, but
-the application still needs to escape input correctly. Rules can also match
-legitimate discussions of HTML, so `log` mode lets you observe matches before
-enforcing them.
+Cross-Site Scripting (XSS) attack. Rules can also match legitimate discussions of
+HTML, so `log` mode lets you observe matches before enforcing them.
 
 ### Block an unsafe preview
 
@@ -28,9 +25,9 @@ The direct application and the log-mode firewall both return HTTP `200` with
 <!doctype html><title>Preview</title><div>Preview: <script>alert(1)</script></div>
 ```
 
-Your log-mode response must also carry `X-WAF-Match: xss-script`. The test
-output shows that the application received the request. A browser can execute
-the reflected script. The tester displays the HTML without executing JavaScript.
+Your log-mode response must also carry `X-WAF-Match: xss-script`, and the test
+output shows the application received the request. The tester displays the
+reflected script without executing it.
 
 The tester restarts your firewall in block mode and repeats the request. Expect
 HTTP `403`, `X-WAF-Match: xss-script`, and only:
@@ -56,10 +53,10 @@ Read the file supplied by `--policy` at startup:
 }
 ```
 
-For now, inspect two inputs independently: the raw request target (path plus
-query) and the request body interpreted as UTF-8 text. A match is a literal,
-case-sensitive substring within either input. Do not combine their boundaries
-or decode percent escapes yet. Read rule IDs and terms from policy.
+Inspect two inputs independently: the raw request target (path plus query) and
+the request body interpreted as UTF-8 text. A match is a literal, case-sensitive
+substring within either input. Do not combine their boundaries or decode percent
+escapes yet.
 
 - **Matching order:** Evaluate `denylist` rules in policy order. The first rule
   whose `term` appears in either inspection input wins, regardless of which
@@ -73,22 +70,21 @@ or decode percent escapes yet. Read rule IDs and terms from policy.
 Report rule IDs so callers can understand decisions without receiving reflected
 attack content or private request data:
 
-| Situation             | Client result                                                  | Origin receives request? |
-| --------------------- | -------------------------------------------------------------- | ------------------------ |
-| Match in `block` mode | HTTP `403`, JSON error, `X-WAF-Match` set to the rule ID       | No                       |
-| Match in `log` mode   | Original origin response plus `X-WAF-Match` set to the rule ID | Yes, unchanged           |
-| No match              | Original origin response, without `X-WAF-Match`                | Yes, unchanged           |
+| Situation                                  | Client result                                                  | Origin receives request? |
+| ------------------------------------------ | -------------------------------------------------------------- | ------------------------ |
+| Match in `block` mode                      | HTTP `403`, JSON error, `X-WAF-Match` set to the rule ID       | No                       |
+| Match in `log` mode, forwarding succeeds   | Original origin response plus `X-WAF-Match` set to the rule ID | Yes, unchanged           |
+| No match, forwarding succeeds              | Original origin response, without `X-WAF-Match`                | Yes, unchanged           |
+| Forwarding fails                           | HTTP `502`, JSON error, `X-WAF-Match: origin_unavailable`      | Only if reachable        |
 
-Add `X-WAF-Match` only to the client-facing response. Do not forward it upstream
-to the origin.
+Add `X-WAF-Match` only to the client-facing response, never upstream.
 
 Every firewall-generated error uses `Content-Type: application/json` and the
-preview example's error shape, containing only the `error` object and its
-`rule` field. JSON whitespace and string escaping may vary. Set both
-`error.rule` and `X-WAF-Match` to the identifier of the rule that caused the
-error, even when no denylist entry matched. For example, a forwarding failure
-replaces the origin response with `origin_unavailable`. Later errors follow this convention. Never echo request
-content or let a clean request inherit an earlier match.
+preview example's error shape, containing only the `error` object and its `rule`
+field. JSON whitespace and escaping may vary. Both `error.rule` and `X-WAF-Match`
+carry the matched rule ID for a `403`, and `origin_unavailable` for a forwarding
+`502`. Never echo request content or let a clean request inherit an earlier
+match.
 
 ### Tests
 
@@ -103,10 +99,9 @@ Run `codecrafters test`. The tester verifies that:
 ### Notes
 
 - Supplied mode values are `block` or `log`. Rules have unique IDs and nonempty
-  terms. The tester restarts your program when policy changes. Live reloading is
-  unnecessary. Keep all earlier behavior working.
-- Fixtures here contain valid UTF-8 text. These literal rules do not establish
-  that an unmatched request is safe. Encoded spellings are handled in later
-  stages. There is no persistent audit-log requirement.
+  terms. The tester restarts your program when policy changes, so live reloading
+  is unnecessary. Keep all earlier behavior working.
+- Fixtures here contain valid UTF-8 text, and encoded spellings arrive in later
+  stages. No persistent audit log is required.
 - For a production rule-set perspective, see the
   [OWASP Core Rule Set](https://coreruleset.org/docs/).
