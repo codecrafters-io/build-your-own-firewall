@@ -63,6 +63,7 @@ sending anything to the client.
 | Body exceeds `max_bytes` | HTTP `502`, `error.rule: "response_too_large"`           |
 | A deny pattern matches   | HTTP `403`, `error.rule: "response_leak"`                |
 | Neither condition        | Original status, exact body bytes, and preserved headers |
+| Incomplete response      | HTTP `502`, `error.rule: "origin_unavailable"`           |
 
 Size takes precedence over pattern inspection. Search the body decoded as UTF-8,
 replacing invalid byte sequences for inspection only. When the body is valid

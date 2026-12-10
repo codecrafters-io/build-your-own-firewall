@@ -78,6 +78,7 @@ attack content or private request data:
 | Match in `block` mode | HTTP `403`, JSON error, `X-WAF-Match` set to the rule ID       | No                       |
 | Match in `log` mode   | Original origin response plus `X-WAF-Match` set to the rule ID | Yes, unchanged           |
 | No match              | Original origin response, without `X-WAF-Match`                | Yes, unchanged           |
+| Forwarding fails      | HTTP `502`, JSON error, `X-WAF-Match: origin_unavailable`      | Only if reachable        |
 
 Add `X-WAF-Match` only to the client-facing response. Do not forward it upstream
 to the origin.
