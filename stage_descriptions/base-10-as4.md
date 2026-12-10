@@ -4,7 +4,7 @@ exposing a protected pattern or exceeding the inspection limit.
 ### Why inspect responses before release?
 
 A clean-looking request can trigger a response containing an internal secret
-that request rules cannot catch, so inspect it before releasing anything.
+that request rules cannot catch, so inspect it before releasing it.
 
 ### Withhold a debug response
 
@@ -27,8 +27,8 @@ The client must receive HTTP `403`, `X-WAF-Match: response_leak`, and only:
 { "error": { "rule": "response_leak" } }
 ```
 
-Neither the key nor the origin `X-Request-Id` may escape. A clean product
-search still returns `200` with product results.
+Neither the key nor the origin `X-Request-Id` may escape. Clean product search
+still returns `200` with product results.
 
 ### Policy
 
@@ -45,7 +45,7 @@ Bound buffering by bytes: an inspected prefix could hide a secret. Add a
 ```
 
 The regular-expression syntax matches the heuristic-signal subset. These
-patterns are trusted policy, never client input.
+patterns are trusted policy, not client input.
 
 ### Expected behavior
 
@@ -89,7 +89,7 @@ unchanged. See the
 
 **Go:** Unmarshalling into a map hides earlier duplicate-key values.
 `json.Decoder.Token` exposes every decoded string. `json.Valid` checks the whole
-body before token inspection, and one successful `Decode` does not rule out
+body before token inspection, since one successful `Decode` does not rule out
 trailing data. Scan raw text when validation fails. See the
 [`encoding/json` documentation](https://pkg.go.dev/encoding/json).
 
@@ -107,8 +107,9 @@ Run `codecrafters test`. The tester verifies that:
 ### Notes
 
 - The application has already processed the request, and this does not undo it.
-- Responses here are complete and uncompressed, so streaming inspection is an
-  extension. Patterns match only the forms above.
+- Origin responses are uncompressed and relayed only after the whole body is
+  read. Streaming inspection is out of scope, and patterns match only the forms
+  above.
 - The
   [OWASP CRS scoring overview](https://coreruleset.org/docs/2-how-crs-works/2-1-anomaly_scoring/)
   distinguishes request and response enforcement.
