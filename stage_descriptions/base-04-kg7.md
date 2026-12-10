@@ -81,9 +81,9 @@ Add `X-WAF-Match` only to the client-facing response, never upstream.
 
 Every firewall-generated error uses `Content-Type: application/json` and the
 preview example's error shape, containing only the `error` object and its `rule`
-field. JSON whitespace and escaping may vary. Set both `error.rule` and
-`X-WAF-Match` to the rule that caused the error, even when no denylist entry
-matched. Never echo request content or let a clean request inherit an earlier
+field. JSON whitespace and escaping may vary. Both `error.rule` and `X-WAF-Match`
+carry the matched rule ID for a `403`, and `origin_unavailable` for a forwarding
+`502`. Never echo request content or let a clean request inherit an earlier
 match.
 
 ### Tests

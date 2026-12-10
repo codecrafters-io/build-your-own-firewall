@@ -55,7 +55,7 @@ For every origin response, including error statuses, read at most
 | Condition                     | Client result                                            |
 | ----------------------------- | -------------------------------------------------------- |
 | Body exceeds `max_bytes`      | HTTP `502`, `error.rule: "response_too_large"`           |
-| Response ends before that     | HTTP `502`, `error.rule: "origin_unavailable"`           |
+| Response is truncated         | HTTP `502`, `error.rule: "origin_unavailable"`           |
 | A deny pattern matches        | HTTP `403`, `error.rule: "response_leak"`                |
 | None of the above applies     | Original status, exact body bytes, and preserved headers |
 
@@ -75,9 +75,9 @@ including `X-Request-Id`, and no echo of the protected match.
 Response checks remain enforced in `log` mode: a denial still blocks the
 response and replaces any earlier log-mode `X-WAF-Match`. Preserve
 request-detection diagnostics, including heuristic and ML scores, fired signals,
-and detector status. Without `response`, retain earlier relay behavior. A
-response that ends before `max_bytes + 1` bytes is `502` `origin_unavailable`,
-but once the size denials above apply they take precedence over that check.
+and detector status. Without `response`, retain earlier relay behavior. An
+origin response whose body ends before its declared length is `502`
+`origin_unavailable`, unless the size denial above already applies.
 
 ### Library behavior
 
