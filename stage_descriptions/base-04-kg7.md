@@ -1,5 +1,5 @@
-In this stage, you'll block matching attack rules or report their matches in log
-mode.
+In this stage, you'll implement attack-rule matching that blocks a matching
+request or reports its match in log mode.
 
 ### Why block before forwarding?
 
@@ -70,12 +70,12 @@ escapes yet.
 Report rule IDs so callers can understand decisions without receiving reflected
 attack content or private request data:
 
-| Situation             | Client result                                                  | Origin receives request? |
-| --------------------- | -------------------------------------------------------------- | ------------------------ |
-| Match in `block` mode | HTTP `403`, JSON error, `X-WAF-Match` set to the rule ID       | No                       |
-| Match in `log` mode   | Original origin response plus `X-WAF-Match` set to the rule ID | Yes, unchanged           |
-| No match              | Original origin response, without `X-WAF-Match`                | Yes, unchanged           |
-| Forwarding fails      | HTTP `502`, JSON error, `X-WAF-Match: origin_unavailable`      | Only if reachable        |
+| Situation                                  | Client result                                                  | Origin receives request? |
+| ------------------------------------------ | -------------------------------------------------------------- | ------------------------ |
+| Match in `block` mode                      | HTTP `403`, JSON error, `X-WAF-Match` set to the rule ID       | No                       |
+| Match in `log` mode, forwarding succeeds   | Original origin response plus `X-WAF-Match` set to the rule ID | Yes, unchanged           |
+| No match, forwarding succeeds              | Original origin response, without `X-WAF-Match`                | Yes, unchanged           |
+| Forwarding fails                           | HTTP `502`, JSON error, `X-WAF-Match: origin_unavailable`      | Only if reachable        |
 
 Add `X-WAF-Match` only to the client-facing response, never upstream.
 
