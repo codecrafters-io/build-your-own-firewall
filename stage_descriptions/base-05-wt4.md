@@ -52,8 +52,8 @@ The tester then requests `q=tea+cup`. It must still return HTTP `200` with
 Extra decoding can make harmless text look like an attack: the search
 application decodes `%253Cscript` once to `%3Cscript`. A second decode would
 produce `<script`, which this stage does not perform. Joining separate inputs
-can likewise invent a match, such as `union` in one parameter and ` select` in
-another. Decode once and inspect inputs separately.
+can likewise invent a match, such as `union` in one parameter and `select`,
+with a leading space, in another. Decode once and inspect inputs separately.
 
 Add these optional policy fields:
 
