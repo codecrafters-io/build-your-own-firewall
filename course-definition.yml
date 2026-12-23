@@ -13,6 +13,8 @@ completion_percentage: 5
 languages:
 - slug: go
   alpha_tester_usernames: ["Kaustav-Bose-Chowdhury", "aayush0325"]
+- slug: javascript
+  alpha_tester_usernames: ["Kaustav-Bose-Chowdhury", "aayush0325"]
 - slug: python
   alpha_tester_usernames: ["Kaustav-Bose-Chowdhury", "aayush0325"]
 marketing:
@@ -50,7 +52,7 @@ marketing:
       This is a learning implementation with a defined HTTP subset. You'll explore where inspection helps and why the application still needs its own validation and authorization.
   - question_markdown: What are the prerequisites for this challenge?
     answer_markdown: |-
-      You should be comfortable writing Go or Python, working with HTTP and JSON, and using Git. No prior experience with web application firewalls or machine learning is required.
+      You should be comfortable writing Go, JavaScript, or Python, working with HTTP and JSON, and using Git. No prior experience with web application firewalls or machine learning is required.
 
       You implement only the firewall. The tester starts the protected application and a supplied pretrained detector, and provides policies and dummy data. No separate application setup, model training, API key, or paid service is needed.
 

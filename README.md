@@ -83,8 +83,8 @@ boundaries independently of model quality.
 
 ## Development
 
-Use Go or Python. The repository and tester identifiers retain the slug
-`firewall`; the active course is an inbound WAF. Earlier AI gateway design
+Use Go, JavaScript, or Python. The repository and tester identifiers retain the
+slug `firewall`; the active course is an inbound WAF. Earlier AI gateway design
 records are historical and do not define these exercises.
 
 This challenge uses [course-sdk](https://github.com/codecrafters-io/course-sdk).

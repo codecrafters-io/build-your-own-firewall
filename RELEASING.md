@@ -36,10 +36,11 @@ Keep the pin until that downloader fix is available on SDK main.
 4. Confirm that the new GitHub release is the latest non-prerelease release and
    contains `<tag>_linux_amd64.tar.gz` and `<tag>_linux_arm64.tar.gz`, each with
    `tester` and `test.sh`. These names are used by course-sdk.
-5. Rerun the course's hosted SDK checks for Go and Python. Update the hosted
-   course to select the new tester release, then submit a health-check solution
-   and both final references through the learner interface before enabling the
-   rollout. Confirm that the previous-stage implementation fails the new stage.
+5. Rerun the course's hosted SDK checks for Go, JavaScript, and Python. Update
+   the hosted course to select the new tester release, then submit a health-check
+   solution and the Go and Python final references through the learner interface
+   before enabling the rollout. Confirm that the previous-stage implementation
+   fails the new stage.
 
 Publishing a tag and selecting the hosted tester are separate release actions.
 The local fixes and checks do not perform either action.
